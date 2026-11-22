@@ -1,5 +1,5 @@
 {
-  "name": "@tiltio-sas/capacitor-jitsi-meet",
+  "name": "@tiltio/capacitor-jitsi-meet",
   "version": "0.1.0",
   "description": "Native full-screen Jitsi Meet conferences for Capacitor, with system Picture-in-Picture on iOS and Android.",
   "main": "dist/plugin.cjs.js",

@@ -1,4 +1,4 @@
-import { JitsiMeet } from '@tiltio-sas/capacitor-jitsi-meet';
+import { JitsiMeet } from '@tiltio/capacitor-jitsi-meet';
 
 const log = (message) => {
   const output = document.getElementById('log');

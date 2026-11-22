@@ -9,7 +9,7 @@ android {
 
 apply from: "../capacitor-cordova-android-plugins/cordova.variables.gradle"
 dependencies {
-    implementation project(':tiltio-sas-capacitor-jitsi-meet')
+    implementation project(':tiltio-capacitor-jitsi-meet')
 
 }
 

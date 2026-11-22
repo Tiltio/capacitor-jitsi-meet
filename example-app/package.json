@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@capacitor/core": "latest",
-    "@tiltio-sas/capacitor-jitsi-meet": "file:..",
+    "@tiltio/capacitor-jitsi-meet": "file:..",
     "@capacitor/ios": "^8.0.0",
     "@capacitor/android": "^8.0.0"
   },
