@@ -1,4 +1,4 @@
-# @tiltio/capacitor-jitsi-meet
+# @tiltio-sas/capacitor-jitsi-meet
 
 Capacitor plugin that opens a [Jitsi Meet](https://jitsi.org/) conference in a **native full-screen view**, with the
 official Jitsi Meet mobile SDK. It replaces the Jitsi IFrame API inside the WebView, which on mobile shows the desktop
@@ -28,7 +28,7 @@ Jitsi Meet SDK **13.3.4** on iOS, **13.3.3** on Android. Capacitor **8**.
 ## Install
 
 ```bash
-npm install @tiltio/capacitor-jitsi-meet
+npm install @tiltio-sas/capacitor-jitsi-meet
 npx cap sync
 ```
 
@@ -110,7 +110,7 @@ npx cap sync
 ## Usage
 
 ```ts
-import { JitsiMeet } from '@tiltio/capacitor-jitsi-meet';
+import { JitsiMeet } from '@tiltio-sas/capacitor-jitsi-meet';
 
 await JitsiMeet.addListener('conferenceJoined', () => console.log('joined'));
 await JitsiMeet.addListener('conferenceTerminated', ({ error }) => {
@@ -236,7 +236,7 @@ In `capacitor.config.json`:
 In `capacitor.config.ts`:
 
 ```ts
-/// <reference types="@tiltio/capacitor-jitsi-meet" />
+/// <reference types="@tiltio-sas/capacitor-jitsi-meet" />
 
 import { CapacitorConfig } from '@capacitor/cli';
 

@@ -2,5 +2,5 @@
 include ':capacitor-android'
 project(':capacitor-android').projectDir = new File('../node_modules/@capacitor/android/capacitor')
 
-include ':tiltio-capacitor-jitsi-meet'
-project(':tiltio-capacitor-jitsi-meet').projectDir = new File('../../android')
+include ':tiltio-sas-capacitor-jitsi-meet'
+project(':tiltio-sas-capacitor-jitsi-meet').projectDir = new File('../../android')
