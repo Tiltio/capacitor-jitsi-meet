@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="hydrated">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Jitsi Meet plugin example</title>
+    <meta
+      name="viewport"
+      content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="format-detection" content="telephone=no" />
+    <style>
+      body {
+        font-family: -apple-system, system-ui, sans-serif;
+        padding: env(safe-area-inset-top) 16px 16px;
+      }
+      label,
+      input,
+      button {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 8px;
+        font-size: 16px;
+      }
+      input,
+      button {
+        padding: 10px;
+      }
+      pre {
+        white-space: pre-wrap;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Jitsi Meet plugin</h1>
+      <p>
+        <code>meet.jit.si</code> ends embedded meetings after 5 minutes: use your own deployment beyond a quick test.
+      </p>
+      <label for="server">Server</label>
+      <input type="url" id="server" value="https://meet.jit.si" />
+      <label for="room">Room</label>
+      <input type="text" id="room" value="capacitor-jitsi-meet-example" />
+      <label for="name">Display name</label>
+      <input type="text" id="name" value="Capacitor" />
+      <button onclick="join()">Join</button>
+      <button onclick="expand()">Expand</button>
+      <button onclick="leave()">Leave</button>
+      <pre id="log"></pre>
+    </main>
+
+    <script src="./js/example.js" type="module"></script>
+  </body>
+</html>

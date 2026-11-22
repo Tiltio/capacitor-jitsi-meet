@@ -1,0 +1,13 @@
+# Jitsi Meet SDK (React Native, WebRTC): loaded through reflection and JNI, R8 must not rename or remove anything.
+-keep class org.jitsi.** { *; }
+-keep class org.webrtc.** { *; }
+-keep class com.facebook.** { *; }
+-keep class com.swmansion.** { *; }
+-keep class com.oney.WebRTCModule.** { *; }
+-keep class com.reactnativecommunity.** { *; }
+-keep class com.th3rdwave.** { *; }
+-keep class com.horcrux.** { *; }
+-dontwarn org.jitsi.**
+-dontwarn org.webrtc.**
+-dontwarn com.facebook.**
+-dontwarn com.swmansion.**
