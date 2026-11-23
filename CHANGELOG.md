@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- The SDK's React Native runtime is freed once the conference is closed (`destroyReactNative()`, as in the Jitsi Meet
+  SDK samples), instead of staying in memory until the app is killed. Skipped when another conference opened
+  meanwhile; the next `join` recreates it.
+
 ## 0.1.0
 
 First version, extracted from the Chessio app.

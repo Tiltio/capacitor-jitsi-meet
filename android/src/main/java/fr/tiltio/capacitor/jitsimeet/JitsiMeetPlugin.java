@@ -1,11 +1,15 @@
 package fr.tiltio.capacitor.jitsimeet;
 
+import android.app.Activity;
+import android.app.Application;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import androidx.annotation.NonNull;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Logger;
@@ -22,6 +26,7 @@ import java.util.Map;
 import java.util.TreeSet;
 import org.jitsi.meet.sdk.BroadcastEvent;
 import org.jitsi.meet.sdk.BroadcastIntentHelper;
+import org.jitsi.meet.sdk.JitsiMeet;
 import org.jitsi.meet.sdk.JitsiMeetActivity;
 import org.jitsi.meet.sdk.JitsiMeetConferenceOptions;
 import org.jitsi.meet.sdk.JitsiMeetUserInfo;
@@ -75,6 +80,47 @@ public class JitsiMeetPlugin extends Plugin {
         }
     };
 
+    /** `JitsiMeetActivity` instances alive (created, not yet destroyed). Main thread only. */
+    private int jitsiActivities = 0;
+
+    /**
+     * Frees the SDK's React Native runtime once `JitsiMeetActivity` is gone, as the SDK samples do: it would otherwise
+     * stay in memory until the app is killed. The post runs after the activity's window detaches, which is when its
+     * `JitsiMeetView` gets disposed. Skipped when another conference opened meanwhile: it uses that runtime. The next
+     * `join` recreates it.
+     */
+    private final Application.ActivityLifecycleCallbacks jitsiActivityCallbacks = new Application.ActivityLifecycleCallbacks() {
+        @Override
+        public void onActivityCreated(@NonNull Activity activity, Bundle savedInstanceState) {
+            if (activity instanceof JitsiMeetActivity) jitsiActivities++;
+        }
+
+        @Override
+        public void onActivityDestroyed(@NonNull Activity activity) {
+            if (!(activity instanceof JitsiMeetActivity)) return;
+            jitsiActivities--;
+            if (activity.isChangingConfigurations()) return;
+            handler.post(() -> {
+                if (jitsiActivities == 0 && !inCall) JitsiMeet.destroyReactNative();
+            });
+        }
+
+        @Override
+        public void onActivityStarted(@NonNull Activity activity) {}
+
+        @Override
+        public void onActivityResumed(@NonNull Activity activity) {}
+
+        @Override
+        public void onActivityPaused(@NonNull Activity activity) {}
+
+        @Override
+        public void onActivityStopped(@NonNull Activity activity) {}
+
+        @Override
+        public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle outState) {}
+    };
+
     @Override
     public void load() {
         IntentFilter filter = new IntentFilter();
@@ -82,10 +128,12 @@ public class JitsiMeetPlugin extends Plugin {
         filter.addAction(BroadcastEvent.Type.CONFERENCE_TERMINATED.getAction());
         filter.addAction(BroadcastEvent.Type.READY_TO_CLOSE.getAction());
         LocalBroadcastManager.getInstance(getContext()).registerReceiver(receiver, filter);
+        application().registerActivityLifecycleCallbacks(jitsiActivityCallbacks);
     }
 
     @Override
     protected void handleOnDestroy() {
+        application().unregisterActivityLifecycleCallbacks(jitsiActivityCallbacks);
         LocalBroadcastManager.getInstance(getContext()).unregisterReceiver(receiver);
         handler.removeCallbacksAndMessages(null);
         resolvePendingLeaves();
@@ -123,9 +171,14 @@ public class JitsiMeetPlugin extends Plugin {
         applyConfigOverrides(builder, call.getObject("configOverrides"));
         builder.setFeatureFlag("pip.enabled", Boolean.TRUE.equals(call.getBoolean("pictureInPicture", true)));
 
-        JitsiMeetActivity.launch(getContext(), builder.build());
+        // Before the launch: a runtime release still pending from the previous conference must not run.
         inCall = true;
+        JitsiMeetActivity.launch(getContext(), builder.build());
         call.resolve();
+    }
+
+    private Application application() {
+        return (Application) getContext().getApplicationContext();
     }
 
     /**

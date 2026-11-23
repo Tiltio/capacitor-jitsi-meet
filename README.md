@@ -184,6 +184,9 @@ dedicated SDK event, check it against your deployment.
   the PiP window would freeze. `JitsiAppStateGuard` intercepts `-[RCTAppState handleAppStateDidChange:]` and, during a
   call with PiP, ignores the "will resign active" and "did enter background" notifications. Returning to the
   foreground is passed through.
+- **Memory.** Once the conference view is removed, the plugin frees the SDK's React Native runtime
+  (`destroyReactNative()`, as in the SDK samples), unless another conference opened meanwhile. The next `join`
+  recreates it.
 
 ### Android
 
@@ -192,6 +195,9 @@ dedicated SDK event, check it against your deployment.
 - Events come from the SDK's local broadcasts (`BroadcastEvent`). `leave()` sends the SDK's hang-up broadcast and waits
   for `READY_TO_CLOSE` (3 s max), so a conference opened right after isn't closed by the previous one.
 - `expand()` brings `JitsiMeetActivity` back to the front if a call is in progress.
+- **Memory.** Once `JitsiMeetActivity` is destroyed (not on a configuration change), the plugin frees the SDK's React
+  Native runtime (`JitsiMeet.destroyReactNative()`, as in the SDK samples), unless another conference opened
+  meanwhile. The next `join` recreates it.
 
 ## Limitations
 

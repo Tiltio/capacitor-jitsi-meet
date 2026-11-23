@@ -164,12 +164,24 @@ public class JitsiMeetPlugin: CAPPlugin, CAPBridgedPlugin, JitsiMeetViewDelegate
         if hangUp {
             view.hangUp()
             overlay.isHidden = true
-            DispatchQueue.main.asyncAfter(deadline: .now() + Self.hangUpGrace) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + Self.hangUpGrace) { [weak self] in
                 overlay.removeFromSuperview()
+                self?.releaseReactNativeIfIdle()
             }
         } else {
             overlay.removeFromSuperview()
+            releaseReactNativeIfIdle()
         }
+    }
+
+    /**
+     * Frees the SDK's React Native runtime once the conference view is gone, as the SDK samples do: it would otherwise
+     * stay in memory until the app is killed. Skipped when another conference opened meanwhile (joined during the
+     * hang-up grace): it uses that runtime. The next `join` recreates it.
+     */
+    private func releaseReactNativeIfIdle() {
+        guard jitsiView == nil else { return }
+        JitsiMeet.sharedInstance().destroyReactNative()
     }
 
     /**
