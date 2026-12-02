@@ -10,13 +10,14 @@
   "scripts": {
     "start": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "plugin": "cd .. && npm run build && cd example-app && rm -rf node_modules/@tiltio/capacitor-jitsi-meet && npm install && npm run build && cap sync"
   },
   "dependencies": {
+    "@capacitor/android": "^9.0.0",
     "@capacitor/core": "latest",
-    "@tiltio/capacitor-jitsi-meet": "file:..",
     "@capacitor/ios": "^9.0.0",
-    "@capacitor/android": "^9.0.0"
+    "@tiltio/capacitor-jitsi-meet": "file:.."
   },
   "devDependencies": {
     "@capacitor/cli": "latest",

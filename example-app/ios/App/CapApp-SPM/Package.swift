@@ -12,7 +12,7 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "capacitor-ios", path: "../../../node_modules/@capacitor/ios"),
-        .package(name: "TiltioCapacitorJitsiMeet", path: "../../../..")
+        .package(name: "TiltioCapacitorJitsiMeet", path: "../../../node_modules/@tiltio/capacitor-jitsi-meet")
     ],
     targets: [
         .target(
