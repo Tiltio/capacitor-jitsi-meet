@@ -11,8 +11,8 @@ Pod::Spec.new do |s|
   s.author = package['author']
   s.source = { :git => package['repository']['url'], :tag => s.version.to_s }
   s.source_files = 'ios/Sources/**/*.{swift,h,m,c,cc,mm,cpp}'
-  # Jitsi Meet SDK minimum.
-  s.ios.deployment_target = '15.1'
+  # Capacitor 9 minimum (Jitsi Meet SDK needs 15.1).
+  s.ios.deployment_target = '16.0'
   s.dependency 'Capacitor'
   # Pinned: the SDK bundles React Native and WebRTC, and the iOS PiP relies on their internals (see README).
   s.dependency 'JitsiMeetSDK', '13.3.4'

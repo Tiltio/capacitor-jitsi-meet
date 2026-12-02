@@ -15,12 +15,19 @@ layout and can't go full screen or into Picture-in-Picture.
 | JWT, feature flags, config       | ✅                                      | ✅                         |
 | Web                              | ❌ use the Jitsi IFrame API             | ❌                         |
 
-Jitsi Meet SDK **13.3.4** on iOS, **13.3.3** on Android. Capacitor **8**.
+Jitsi Meet SDK **13.3.4** on iOS, **13.3.3** on Android. Capacitor **9**.
 
 ## Requirements
 
-- Capacitor 8.
-- iOS **15.1+** (SDK minimum), CocoaPods or Swift Package Manager.
+| Plugin version | Capacitor version |
+| -------------- | ----------------- |
+| 1.x            | 9                 |
+| 0.x            | 8                 |
+
+With Capacitor 8, install the 0.x line: `npm install @tiltio/capacitor-jitsi-meet@^0`.
+
+- Capacitor 9 (Node 24+, Xcode 27+).
+- iOS **16.0+** (Capacitor 9 minimum), CocoaPods or Swift Package Manager.
 - Android **API 26+** (SDK minimum), Java 21.
 - A Jitsi Meet deployment (self-hosted, or JaaS / 8x8.vc). `meet.jit.si` ends embedded meetings after 5 minutes: fine
   for testing, not for production.
@@ -34,7 +41,7 @@ npx cap sync
 
 ### iOS
 
-1. **Deployment target**: iOS 15.1. With CocoaPods, in `ios/App/Podfile`: `platform :ios, '15.1'`.
+1. **Deployment target**: iOS 16.0 (Capacitor 9 default). With CocoaPods, in `ios/App/Podfile`: `platform :ios, '16.0'`.
 
    With Swift Package Manager, the plugin pins the SDK's Giphy dependency to **2.2.16**: the SDK declares
    `from: "2.2.16"`, but its binary fails to load with a newer Giphy (`Symbol not found: …GiphyUISDK…`). Don't
@@ -99,7 +106,7 @@ npx cap sync
    }
    ```
 
-2. **minSdk 26**: in `android/variables.gradle`, `minSdkVersion = 26`.
+2. **minSdk 26**: Capacitor 9 default. Check `android/variables.gradle` has `minSdkVersion = 26` or more.
 
 3. **Permissions and activity**: nothing to add. `CAMERA`, `RECORD_AUDIO`, `JitsiMeetActivity`
    (`supportsPictureInPicture="true"`) and the SDK's services come from the SDK's manifest.

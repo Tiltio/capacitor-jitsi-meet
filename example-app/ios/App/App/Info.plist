@@ -66,5 +66,17 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Used to show your video during calls.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Used to let you speak during calls.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>The app doesn't use your calendar.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>The app doesn't use your calendar.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
 </dict>
 </plist>
